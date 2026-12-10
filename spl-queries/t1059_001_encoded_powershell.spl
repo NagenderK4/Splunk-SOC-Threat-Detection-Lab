@@ -1,0 +1,5 @@
+index=main "*Sysmon*" EventCode=1 "powershell.exe" "dwBoAG8AYQBtAGkAIAAvAGEAbABsAA=="
+| dedup CommandLine
+| table _time, ComputerName, User, ParentImage, Image, CommandLine
+| transpose 0 column_name="Field"
+| rename "row 1" as "Detected_Value"
