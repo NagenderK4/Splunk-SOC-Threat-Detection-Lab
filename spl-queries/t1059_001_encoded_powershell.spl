@@ -1,5 +1,3 @@
-index=main "*Sysmon*" EventCode=1 "powershell.exe" "dwBoAG8AYQBtAGkAIAAvAGEAbABsAA=="
+index=main sourcetype="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image="*\\powershell.exe" (CommandLine="*-enc*" OR CommandLine="*-EncodedCommand*")
 | dedup CommandLine
 | table _time, ComputerName, User, ParentImage, Image, CommandLine
-| transpose 0 column_name="Field"
-| rename "row 1" as "Detected_Value"
