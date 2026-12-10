@@ -134,3 +134,19 @@ index=main "*Sysmon*" EventCode=1 Image="*\\net1.exe" "svc_backup"
 3. **Log Deduplication & Triage Formatting:** Using `dedup` prevented duplicate alerts from overlapping Windows event channels, while `transpose` converted long `CommandLine` strings into vertical key-value tables for unambiguous analyst review.
 
 ---
+
+
+## Repository Structure
+
+```text
+├── README.md
+├── spl-queries/
+│   ├── t1110_smb_bruteforce.spl
+│   ├── t1059_001_encoded_powershell.spl
+│   └── t1136_001_local_admin_creation.spl
+└── screenshots/
+    ├── Splunk_01.png
+    ├── Splunk_02.png
+    ├── Splunk_03.png
+    └── Splunk_04.png
+```
