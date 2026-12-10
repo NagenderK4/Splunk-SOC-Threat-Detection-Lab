@@ -1,3 +1,4 @@
-index=main EventCode=4625
-| stats count as failed_attempts, values(Account_Name) as targeted_accounts by Source_Network_Address, Failure_Reason
+index=main sourcetype="WinEventLog:Security" EventCode=4625
+| bin _time span=5m
+| stats count as failed_attempts, values(Account_Name) as targeted_accounts by _time, Source_Network_Address, Failure_Reason
 | where failed_attempts > 5
