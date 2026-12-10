@@ -1,0 +1,3 @@
+index=main "*Sysmon*" EventCode=1 Image="*\\net1.exe" "svc_backup"
+| dedup CommandLine
+| table _time, ComputerName, User, ParentImage, Image, CommandLine
